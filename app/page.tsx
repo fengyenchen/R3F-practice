@@ -4,6 +4,7 @@ export default function Home() {
   const modelsPage = [
     'crownCorkPage',
     'screenPage',
+    'figurinesPage',
   ];
 
   return (
