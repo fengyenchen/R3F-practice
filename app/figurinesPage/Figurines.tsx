@@ -2,11 +2,11 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
-import { Canvas, useFrame, useLoader } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 
 import { Environment, OrbitControls, ContactShadows } from "@react-three/drei";
 
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { useModel } from "../lib/useModel";
 import * as THREE from "three";
 
 type FigurinesProps = {
@@ -22,7 +22,7 @@ type FigurinesProps = {
 // ============================================================
 
 function Model({ modelPath }: { modelPath: string }) {
-  const gltf = useLoader(GLTFLoader, modelPath);
+  const gltf = useModel(modelPath);
 
   const model = useMemo(() => gltf.scene.clone(), [gltf.scene]);
 
@@ -180,7 +180,7 @@ function Lights() {
       <directionalLight position={[0, 4, -5]} intensity={0.6} />
 
       <Environment
-        preset="studio"
+        files="/hdri/studio.hdr"
         background={false}
         environmentIntensity={0.4}
       />

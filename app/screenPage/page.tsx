@@ -15,16 +15,16 @@ export default function ScreenPage() {
   const [isPanelOpen, setIsPanelOpen] = useState<boolean>(true);
 
   const images = [
-    { id: 1, src: "/screen_photo1.png" },
-    { id: 2, src: "/screen_photo2.png" },
-    { id: 3, src: "/screen_photo3.png" },
-    { id: 4, src: "/screen_photo4.png" },
-    { id: 5, src: "/screen_photo5.png" },
-    { id: 6, src: "/screen_photo6.png" },
-    { id: 7, src: "/screen_photo7.png" },
-    { id: 8, src: "/screen_photo8.png" },
-    { id: 9, src: "/screen_photo9.png" },
-    { id: 10, src: "/screen_photo10.png" },
+    { id: 1, src: "/screen_photo1.webp", thumb: "/screen_photo1_thumb.webp" },
+    { id: 2, src: "/screen_photo2.webp", thumb: "/screen_photo2_thumb.webp" },
+    { id: 3, src: "/screen_photo3.webp", thumb: "/screen_photo3_thumb.webp" },
+    { id: 4, src: "/screen_photo4.webp", thumb: "/screen_photo4_thumb.webp" },
+    { id: 5, src: "/screen_photo5.webp", thumb: "/screen_photo5_thumb.webp" },
+    { id: 6, src: "/screen_photo6.webp", thumb: "/screen_photo6_thumb.webp" },
+    { id: 7, src: "/screen_photo7.webp", thumb: "/screen_photo7_thumb.webp" },
+    { id: 8, src: "/screen_photo8.webp", thumb: "/screen_photo8_thumb.webp" },
+    { id: 9, src: "/screen_photo9.webp", thumb: "/screen_photo9_thumb.webp" },
+    { id: 10, src: "/screen_photo10.webp", thumb: "/screen_photo10_thumb.webp" },
   ];
 
   const colors = ["green", "blue", "orange", "purple"];
@@ -69,7 +69,7 @@ export default function ScreenPage() {
             className="group relative w-20 h-20 shrink-0 overflow-hidden rounded-lg border-2 border-white/50 hover:border-white transition shadow-md"
           >
             <img
-              src={img.src}
+              src={img.thumb}
               className="w-full h-full object-cover cursor-pointer transition"
             />
           </button>

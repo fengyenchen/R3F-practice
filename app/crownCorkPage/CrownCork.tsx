@@ -1,15 +1,15 @@
 'use client';
 
 import { Suspense, useState, useEffect, useRef } from 'react';
-import { Canvas, useLoader, useFrame } from '@react-three/fiber';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Environment } from '@react-three/drei';
 import { Bloom, EffectComposer } from '@react-three/postprocessing';
+import { useModel } from '../lib/useModel';
 import * as THREE from 'three';
 
 // 將模型獨立成子元件
 function Model() {
-  const gltf = useLoader(GLTFLoader, '/crownCork.glb');
+  const gltf = useModel('/crownCork.glb');
 
   const modelRef = useRef<any>(null);
   // 每一幀自動計算位置，達成上下左右漂浮
@@ -58,7 +58,7 @@ function Lights() {
       <pointLight position={[-1, 0, 2]} intensity={6} color="#FFFFFF" />
 
       {/* 3. 環境反射 */}
-      <Environment preset="city" background={false} backgroundBlurriness={5} environmentIntensity={0.05} />
+      <Environment files="/hdri/city.hdr" background={false} backgroundBlurriness={5} environmentIntensity={0.05} />
     </>
   );
 }

@@ -23,3 +23,13 @@ pnpm install
 ```bash
 pnpm dev
 ```
+
+---
+
+## 更新模型或圖片
+
+`public` 裡的檔案會直接下載到訪客的瀏覽器，檔案太大會讓進站變卡。從 Blender 匯出新的 `.glb` 後，先壓縮再放進 `public`：
+
+```bash
+npx @gltf-transform/cli optimize input.glb public/output.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify false --flatten false --join false --instance false --palette false
+```

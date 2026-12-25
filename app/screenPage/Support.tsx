@@ -1,12 +1,12 @@
 'use client';
 
 import { Suspense, useState, useEffect } from 'react';
-import { Canvas, useLoader } from '@react-three/fiber';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Environment } from '@react-three/drei';
+import { useModel } from '../lib/useModel';
 
 function Model() {
-  const gltf = useLoader(GLTFLoader, '/screen_support.glb');
+  const gltf = useModel('/screen_support.glb');
 
   return <primitive object={gltf.scene} scale={10} />;
 }
@@ -25,7 +25,7 @@ function Lights() {
       <pointLight position={[0, 3, 2]} intensity={3} color="#FFFFFF" />
 
       {/* 環境反射 */}
-      <Environment preset="city" background={false} environmentIntensity={0.4} />
+      <Environment files="/hdri/city.hdr" background={false} environmentIntensity={0.4} />
     </>
   );
 }
@@ -46,6 +46,7 @@ export default function Support( { autoRotate }: { autoRotate: boolean }) {
   return (
     <div className="absolute inset-0 w-full h-full z-0">
       <Canvas
+        frameloop="demand" // 畫面有變化時才重新渲染
         camera={{
           position: isMobile ? [-3, 4, -10] : [-4, 6, -6],
           fov: isMobile ? 55 : 45,

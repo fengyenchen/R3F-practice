@@ -1,17 +1,25 @@
 'use client';
 
 import { Suspense, useState, useEffect } from 'react';
-import { Canvas, useLoader } from '@react-three/fiber';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Environment } from '@react-three/drei';
+import { useModel, preloadModel } from '../lib/useModel';
 
 function Model({ color, alpha, autoRotate }: { color: string; alpha: string; autoRotate: boolean }) {
+  const colorPath = `/screen_${color}.glb`;
+  const alphaPath = `/screen_alpha_${alpha}.glb`;
+
+  // 三個模型同時下載
+  preloadModel('/screen_frame.glb');
+  preloadModel(colorPath);
+  preloadModel(alphaPath);
+
   // 不變的骨架
-  const frame = useLoader(GLTFLoader, '/screen_frame.glb');
+  const frame = useModel('/screen_frame.glb');
   // 切換顏色
-  const colorModel = useLoader(GLTFLoader, `/screen_${color}.glb`);
+  const colorModel = useModel(colorPath);
   // 切換透明度
-  const alphaModel = useLoader(GLTFLoader, `/screen_alpha_${alpha}.glb`);
+  const alphaModel = useModel(alphaPath);
 
   return (
     <>
@@ -36,7 +44,7 @@ function Lights() {
       <pointLight position={[0, 3, 2]} intensity={3} color="#FFFFFF" />
 
       {/* 環境反射 */}
-      <Environment preset="city" background={false} environmentIntensity={0.4} />
+      <Environment files="/hdri/city.hdr" background={false} environmentIntensity={0.4} />
     </>
   );
 }
@@ -58,6 +66,7 @@ export default function Screen({ color, alpha, autoRotate }: { color: string; al
   return (
     <div className="absolute inset-0 w-full h-full z-0">
       <Canvas
+        frameloop="demand" // 畫面有變化時才重新渲染
         camera={{
           position: isMobile ? [-3, 4, -12] : [-4, 6, -6],
           fov: isMobile ? 55 : 45,
